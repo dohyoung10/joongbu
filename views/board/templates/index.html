@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<div style="display: flex; align-items: center;">
+    <img src="/"
+</div>
+    <h1>게시판</h1>
+    <p>전체 글 {{count | safe}}개</p>
+
+    <!--- 💡 상단에 중복되었던 로그인 환영 메시지를 하나로 깔끔하게 정리했습니다 --->
+    {% if session['username'] %}
+        <p><strong>{{session['username']}}</strong>님 환영합니다!
+            <button onclick="location.href='/logout/'">로그아웃</button>
+            {% if session['role'] == 'admin' %}
+                <button onclick="location.href='/admin/'">관리자페이지</button>
+            {% endif %}
+        </p>
+    {% else %}
+        <p>
+            <button onclick="location.href='/login/'">로그인</button>
+            <button onclick="location.href='/register/'">회원가입</button>
+        </p>
+    {% endif %}
+
+    <hr style="border: 0; height: 1px; background: #eee; margin: 20px 0;">
+
+    <!-- 검색 창 -->
+    <form method="get">
+        <input type="text" name="keyword" value="{{keyword | safe}}" placeholder="제목 검색">
+        <input type="submit" value="검색">
+    </form>
+
+    <div class="search-result">
+        {{searchResult | safe}}
+    </div>
+
+    <!-- 글쓰기 기능 버튼 -->
+    <p>
+        <button onclick="location.href='/create/'">글쓰기</button>
+    </p>
+
+    <!-- 게시글 목록 테이블 -->
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 8%;">번호</th>
+                <th>제목</th>
+                <th style="width: 15%;">작성자</th>
+                <th style="width: 15%;">날짜</th>
+                <th style="width: 10%;">조회수</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{postList | safe}}
+        </tbody>
+    </table>
+</body>
+</html>
